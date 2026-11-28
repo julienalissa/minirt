@@ -1,0 +1,37 @@
+#include "minirt.h"
+
+/* cy 50,0,20.6 0,0,1 14.2 21.42 10,0,255 */
+static int	fill_cylinder(char **w, t_cylinder *cy)
+{
+	if (parse_vector(w[1], -COORD_LIMIT, COORD_LIMIT, &cy->center) != 0)
+		return (parse_error("cylinder: invalid center"));
+	if (parse_orientation(w[2], &cy->axis) != 0)
+		return (parse_error("cylinder: invalid axis vector"));
+	if (parse_double(w[3], MIN_SIZE, COORD_LIMIT, &cy->diameter) != 0)
+		return (parse_error("cylinder: invalid diameter (must be > 0)"));
+	if (parse_double(w[4], MIN_SIZE, COORD_LIMIT, &cy->height) != 0)
+		return (parse_error("cylinder: invalid height (must be > 0)"));
+	if (parse_color(w[5], &cy->color) != 0)
+		return (parse_error("cylinder: invalid color"));
+	return (0);
+}
+
+int	parse_cylinder(char **word_split, t_scene *scene)
+{
+	t_cylinder	*cy;
+
+	if (!word_split[1] || !word_split[2] || !word_split[3]
+		|| !word_split[4] || !word_split[5] || word_split[6])
+		return (parse_error("cylinder: expected 6 fields"));
+	cy = malloc(sizeof(t_cylinder));
+	if (!cy)
+		return (parse_error("Error malloc"));
+	cy->next = NULL;
+	if (fill_cylinder(word_split, cy) != 0)
+	{
+		free(cy);
+		return (-1);
+	}
+	add_cylinder_back(scene, cy);
+	return (0);
+}

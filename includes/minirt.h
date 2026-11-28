@@ -1,0 +1,103 @@
+#ifndef MINIRT_H
+# define MINIRT_H
+
+# include <stdlib.h>
+# include <stdio.h>
+# include <fcntl.h> // open
+# include <math.h>
+# include "../libft/libft.h"
+# include "../get_next_line/get_next_line.h"
+# include "../minilibx-linux/mlx.h"
+
+# define WIN_WIDTH 800
+# define WIN_HEIGHT 600
+
+# define COORD_LIMIT 1000000.0
+# define MIN_SIZE 0.000001
+
+
+typedef struct s_vec
+{
+	double	x;
+	double	y;
+	double	z;
+}	t_vec;
+
+typedef t_vec	t_color;
+
+typedef struct s_sphere
+{
+	t_vec			center;
+	double			diameter;
+	t_color			color;
+	struct s_sphere	*next;
+}	t_sphere;
+
+typedef struct s_plane
+{
+	t_vec			point;
+	t_vec			normal;
+	t_color			color;
+	struct s_plane	*next;
+}	t_plane;
+
+typedef struct s_cylinder
+{
+	t_vec				center;
+	t_vec				axis;
+	double				diameter;
+	double				height;
+	t_color				color;
+	struct s_cylinder	*next;
+}	t_cylinder;
+
+typedef struct s_scene
+{
+	int		has_ambient;
+	double	ambient_ratio;
+	t_color	ambient_color;
+
+	int		has_camera;
+	t_vec	camera_pos;
+	t_vec	camera_dir;
+	double	camera_fov;
+
+	int		has_light;
+	t_vec	light_pos;
+	double	light_ratio;
+	t_color	light_color;
+
+	t_sphere	*spheres;
+	t_plane		*planes;
+	t_cylinder	*cylinders;
+}	t_scene;
+
+int		parse_scene(char *filename, t_scene *scene);
+int		split_line_and_put_element(char *line, t_scene *scene);
+int		parse_error(char *msg);
+char	**split_ws(char *s);
+void	free_split(char **tab);
+int		parse_double(char *str, double min, double max, double *out);
+int		parse_vector(char *str, double min, double max, t_vec *vec);
+int		parse_color(char *str, t_color *color);
+int		parse_orientation(char *str, t_vec *vec);
+void	free_scene(t_scene *scene);
+
+/* vec3 */
+double	vec_length(t_vec v);
+t_vec	vec_normalize(t_vec v);
+
+/* listes d'objets */
+void	add_sphere_back(t_scene *scene, t_sphere *sp);
+void	add_plane_back(t_scene *scene, t_plane *pl);
+void	add_cylinder_back(t_scene *scene, t_cylinder *cy);
+
+/* parseurs des 6 elements (etape 4) */
+int		parse_ambient(char **word_split, t_scene *scene);
+int		parse_camera(char **word_split, t_scene *scene);
+int		parse_light(char **word_split, t_scene *scene);
+int		parse_sphere(char **word_split, t_scene *scene);
+int		parse_plane(char **word_split, t_scene *scene);
+int		parse_cylinder(char **word_split, t_scene *scene);
+
+#endif

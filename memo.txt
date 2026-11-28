@@ -1,0 +1,406 @@
+1.1 lecture du fichier scene.rt
+1.2 verifier si le fichier est correct sinon afficher "Error\n" + message explication
+1.3 Calcule et fait l'image de la scene(raytracing)
+1.4 Ouvre minilibix et affiche l'image
+1.5 Attendre qu'on appuie sur ESC ou x
+
+1.1 :
+	Regles :
+	Les identifiant : A, C, L, sp, pl, cy
+	Peut etre separer par une ou pleusiurs lignes vides
+	Les elemnt en majuscule, (A, C, L) peut etre declacre qu une seul fois
+	Les element minisucule (sp, pl, cy) peuvent etre present en nombre illimite
+
+| Identifiant | Nom              | Contenu de la ligne                                                   | Exemple                              |
+|-------------|------------------|------------------------------------------------------------------     |--------------------------------------|
+| `A`         | Lumiere ambiante | ratio (0.0 - 1.0), couleur RGB                                        | `A 0.2 255,255,255`                  |
+| `C`         | Camera           | position x,y,z + orientation (vecteur normalise) + FOV (0 - 180)      | `C -50,0,20 0,0,1 70`                |
+| `L`         | Lumiere          | position x,y,z + brightness (0.0 - 1.0) + couleur (inutilisee)        | `L -40,50,0 0.6 10,0,255`            |
+| `sp`        | Sphere           | centre x,y,z + diametre + couleur                                     | `sp 0,0,20.6 12.6 10,0,255`          |
+| `pl`        | Plan             | point x,y,z + normale (vecteur normalise) + couleur                   | `pl 0,0,-10 0,1,0 0,0,225`           |
+| `cy`        | Cylindre         | centre x,y,z + axe (vecteur normalise) + diametre + hauteur + couleur | `cy 50,0,20.6 0,0,1 14.2 21.42 10,0,255` |
+
+
+A : A 0.2 255,255,255
+A.1 lumier abiante de base de tout 0.2, 20%
+A.2 : 255,255,255 RGB donc blanc
+
+C : C -50,0,20 0,0,1 70
+C.1 : la Camera, X, Y, Z (-50,0,20)
+C.2 : (0,0,1) le vector la direction on regarde
+C.3 : 70 L'ouverture du cone de vision, petit (20), grand (120), Normale (70)
+
+L -40,0,30 0.7 255,255,255, c'est simplement une lumier
+L.1 : 40,0,30 position X, Y, Z
+L.2 : 0.7 intensite (70%)
+L.3 : 255,255,2 la couleur
+
+sp : sp 0.0,0.0,20.6 12.6 10,0,255,  sphere
+sp.1 : 0.0,0.0,20.6 la position X, Y, Z (le centre)
+sp.2 : 12.6 le diametre
+sp.3 : 10,0,255 couleur
+
+pl : pl 0.0,0.0,-10.0 0.0,1.0,0.0 0,0,225
+pl.1 : 0.0,0.0,-10.0 un point par lequell le plan passe comme un clou dans un mur
+pl.2 : 0.0,1.0,0.0 le vecteur normal, une flèche invisible
+• (0,1,0), plan est horizontal, le sol.
+• (0,0,1), plan est vertical, un mur
+• (1,1,0), plan est penché, comme un toit ou une rampe.
+pl.3 : 0,0,225 la couleur RGB
+
+
+cy : cy 50.0,0.0,20.6 0.0,0.0,1.0 14.2 21.42 10,0,255
+cy.1 : 50.0,0.0,20.6 le centre du cylindre
+cy.2 : 0.0,0.0,1.0 c'est la direction du cylindre (0,0,1 axe z canette couchee), (0,1,0 canette debout)
+cy.3 : 14.2 diametre du tube
+cy.4 : 21.42 hauteur du tube
+cy.5 : 10,0,255 la couleur RGB
+
+/!\ L : pas obligatoir mais parcer tout de meme
+
+
+Math : • |V| = Un chiffre (la taille de la flèche \(\rightarrow \) 5).
+• V̂ = Une flèche (les 3 coordonnées x, y, z \(\rightarrow \) (0.6, 0.8, 0)), et si tu mesures la taille de cette flèche |V̂|, tu trouves 1.
+
+
+Les vecteur :
+C'est quoi une vecteur ?  3 nombre (x, y, z). Permet de 2 choses differentes :
+	a. Une position (un point dans l'espace) :
+	        z
+	    │     ● P(2, 1, 3)
+	    │    ╱
+	    │   ╱
+	    │  ╱
+	    └───────── y
+	   ╱
+	  x
+
+	 x = gauche/droite
+	 y = bas/haut
+	 z = profondeur
+
+			b. Une DIRECTION (une flèche) :
+
+			V(1, 0, 0) = flèche "1 pas vers la droite"
+			V(0, 0, -1) = flèche "1 pas en arrière"
+			V(1, 1, 0) = flèche "en diagonale, à 45°"
+
+		Ordre de direct :
+		x (1er nombre)	Positif = a droite					|	Negatif = vers la gauche
+		y (2e nombre)	Positif = vers le haut				|	Negatif = vers le bas
+		z (3e nombre)	Positif = vers l'avant (s'éloigner)	|	vers l'arrière (se rapprocher)
+
+		Operation : addition
+		A(1, 2, 3) + B(10, 20, 30) = (1+10, 2+20, 3+30) = (11, 22, 33)
+		A(1, 2, 3) - B(10, 20, 30) = (1-10, 2-20, 3-30) = (-9, -18, -27)
+
+		exemple 1 : A (1, 0, 0) + (0, 1, 1) = (1, 1, 1);
+
+		Operation : soustraction
+		(B - A) : Calculer le trajet entre deux points
+
+		Exemple :
+		• caméra est au point A(-50, 0, 20) (très à gauche).
+		• sphère est au point C(0, 0, 20) (au centre).
+
+		Arrivée - Départ = la direction
+		Résultat (50, 0, 0) est la flèche qui part de la caméra et pointe pile sur la sphère
+
+		Operation : multiplication
+		3 * V(1, 2, 0) = (3, 6, 0)  ----> va 3 fois plus loin
+		0.5 * V(1, 2, 0) = (0.5, 1, 0) -----> va /2 moins loin
+		-1 * V(1, 2, 0) = (-1, -2, 0)   ← la flèche fait demi-tour   ------> inverse l'orientation de la fleche
+		Sens géométrique : ça étire ou rétrécit la flèche sans changer sa direction (sauf signe négatif = demi-tour). Multiplier par 2 = "aller 2× plus loin dans la même direction".
+
+			///////////!!!!!!!!!!!!\\\\\\\\\\\\\\
+		P(t) = O + t * D ? (La formule du trajet) !!!!
+		• O (Origine) = C'est l'endroit où tu te tiens avec ton arc. (Un Point).
+		• D (Direction) = C'est vers où tu vises. Disons qu'à chaque seconde, ta flèche avance de 1 mètre tout droit. (Une Direction).
+		• t (la distance) = C'est le nombre de pas que fait la flèche.
+
+		Donc simplement pour savoir si on a toucher l'impact : on fait Départ + Distance × Direction = Point d'impact. et on donne cela a P(t)
+	But	Le but de l'équation P(t) = O + t * D est de transformer une simple distance (t) en une position précise (x, y, z) dans ton monde 3D.
+
+		Operation : longueur (norme) d'un vecteur
+		Comment mesurer la taille (la longueur) comme l'exemple d'une flèche avec un mètre ruban.
+		|V| les | | veut dire  « la longueur de la flèche V ».
+		Si on a un vector de direction de (3, 4, 0) qui va du point d'impacte jusqu'a la lampe alors la distance vers la lampe est de 5
+
+		Règle : Pythagore en 3D. Donc en ajoutant le z
+		|V| = sqrt(x² + y² + z²)
+		Exemple : V(3, 4, 0) → sqrt(9 + 16 + 0) = sqrt(25) = 5
+		|V| = la distance entre A et B
+
+
+		Operation : normalisation
+		Objectif : transformer n'importe quelle flèche (distance, le t dans P(t))en une flèche de longueur exacte égale à 1
+		Si on a un vector de direction de V(3, 4, 0) donc 5 de distance si on veut que ce soit pas 5 mais 1 alors :
+
+		Calcule : V̂ = V / |V|
+		Diviser chaque chiffre (x, y, z) par sa longueur (5) :
+			• x : 3 / 5 = 0.6
+			• y : 4 / 5 = 0.8
+			• z : 0 / 5 = 0
+		qui donne v(0.6, 0.8, 0)
+		Pourqoui ?
+		Pour le : P(t) = O + t * D
+		Si ta direction D fait 1 mètre de long (vecteur unitaire), alors quand tu fais t = 5, le rayon avance de 5 × 1 = 5 mètres. t est la vraie distance.
+		⚠️ Cas particulier : normaliser (0,0,0) = division par zéro → crash. parseur devra le rejeter.
+
+
+		Operation : le produit scalaire (dot product) — le ROI
+		Objectif : sert à comparer deux flèches pour savoir si elles vont dans le même sens, se croisent à angle droit, ou s’opposent
+		Calcule : A · B = ax*bx + ay*by + az*bz
+		(1, 2, 3) · (10, 20, 30) = 1*10 + 2*20 + 3*30 = 10 + 40 + 90 = 140
+
+		Nombre positif : Meme direction
+		Nombre est de 0 : c'est un L (angle droit)
+		nombre negatif : direction opposes
+		1 = meme direction exact (0°)
+		0.5 = plutôt la même direction (60°)
+		0 = 	perpendiculaires (90°)
+		-0.5 = plutot opposees (120°)
+		-1 = directions exactement opposées (180)
+		Donc limiere diffuse : normale_de_la_surface · direction_vers_la_lampe = cosinus de l'angle → directement la luminosité du point ! Face à la lampe → 1 → très éclairé. De profil → 0 → pas éclairé. De dos → négatif → ombre (on écrête à 0).
+
+
+		Operation : le produit vectoriel (cross product)
+		Objectif :
+		on connais ou la camera regarde le (forward) (rouge)
+		mais il faut connaitre droite gauche et haut bas
+		Donc pour la verte (l'axe droite gauche) = right right = forward × up_monde(0,1,0)     → l'axe "droite" de l'écran
+		donc pour le bleu (axe dup) = up    = right × forward               → l'axe "haut" de l'écran
+
+		Cacule : A × B = ( ay*bz - az*by,
+          az*bx - ax*bz,
+          ax*by - ay*bx )
+
+
+
+
+L'algorithme du raytracing
+
+Objectif : On a la scene 3d du .rt et on veut fabriquer une image 2D à partir d'une scène 3D. Et colorier cahque pixel.
+On part de la camera et on va tirer un rayon vers chaque pixcel, on regarde ce qu'il touche en 3D, et on calcule la couleur de cet endroit.
+Exemple a partir de maintea : pixel (412, 263)
+
+1. trouver où se trouve le pixel (412, 263) dans l'espace 3D.
+
+2 : Fabriquer le rayon depuis la caméra vers le pixel
+
+		But : Construire le rayon qui part de la caméra et traverse le pixel visé sur la grille.
+
+		Ce qu'il faut :
+
+		O (origine / départ) : la position XYZ de la caméra (dans le fichier .rt).
+
+		Le point d'arrivée : la position 3D du pixel sur la grille (trouvée à l'étape 1).
+
+		La direction D : la flèche qui part de O vers ce pixel, normalisée (longueur 1).
+
+		Calcul :
+
+		flèche = point_du_pixel - O (arrivée − départ)
+
+		D = normaliser(flèche) (longueur ramenée à 1)
+
+3. Tester chaque objet :
+   - On donne le rayon (O, D) à chaque objet de la scène (sp, pl, cy).
+   - Comme on connaît la forme et la position de chaque objet, il répond :
+     * "pas touché" -> rien
+     * "touché" -> une distance t (le nombre de pas depuis l'origine O, parfois deux t si le rayon traverse une forme)
+
+4. Garder le plus petit t positif :
+   - Si t <= 0 -> on ignore (l'impact est derrière la caméra ou pile dessus).
+   - Parmi tous les t > 0 trouvés sur l'ensemble des objets, on garde le plus petit t = l'objet le plus proche de la caméra = celui qu'on voit à ce pixel.
+   - Si aucun t > 0 n'est trouvé -> rien n'est touché devant -> pixel noir (ou couleur de fond).
+
+5. Calcule la couleur au point d'impact(lumiere ombres) -> on ecrit le pixel
+	la formule vu avant :	P(t) = O + t * D ? (La formule du trajet) !!!!
+	Restulat : on retrouve le vecteur de l'impact
+
+5.1 Trouver la normale
+		Pour rappelle la normale c'est le stylo posé debout tout droit sur ta table
+	5.1.1. Pour un plan (pl) = on l'a deja par le .rt
+	5.1.2. Pour une sphère (sp) : c'est simplement la flèche qui part du centre de la sphère vers P(le point d'impact) donc -> (normaliser(P - centre)).
+	5.1.3. Pour un cylindre (cy) : normaliser (P - C'proj') ou C'proj' est le point sur l'axe central aligné avec P.
+
+5.2 Mélanger les deux sources de lumière
+	5.2.1 La lumiere ambiante :
+			Formule : ambiante = objet(R, G, B) × A(R, G, B) × ratio_A
+				1. on passe de 255 a 1 donc x /255, y/255, z/255
+				2. on multiplie le R(rouge) de l'objet par le r(rouge) de A * le ratio -> on fait la meme pour G et B
+				3.	on repasse en 255 donc * 255 pour chaque R, G et B
+				exemple :
+					Objet (sphère rouge) : R = 1.0, G = 0.0, B = 0.0
+					Lumière ambiante A (blanche) : R = 1.0, G = 1.0, B = 1.0
+					Ratio ambiant ratio_A : 0.2 (c'est-à-dire 20 %)
+						On calcule les 3 canaux un par un :
+							Rouge : 1.0 × 1.0 × 0.2 = 0.2
+							Vert : 0.0 × 1.0 × 0.2 = 0.0 (car l'objet a 0 en vert)
+							Bleu : 0.0 × 1.0 × 0.2 = 0.0 (car l'objet a 0 en bleu)
+							Résultat en 0.0..1.0 : (0.2, 0.0, 0.0).
+						On repasse en 0..255 pour afficher le pixel
+							Pour que ton écran/image comprenne la couleur, on re-multiplie chaque canal par 255 :
+							Rouge : 0.2 × 255 = 51
+							Vert : 0.0 × 255 = 0
+							Bleu : 0.0 × 255 = 0
+							Tu obtiens (51, 0, 0) : un rouge sombre à 20 % de sa puissance max.
+
+	5.2.2 La lumière diffuse :
+		- vers_lumiere = normaliser(L - P)   ("Arrivée - Départ", de l'impact P vers la lampe L)
+		- intensite = N · vers_lumiere         (produit scalaire : 1 = face, 0 = rasant, < 0 = dos)
+		- si intensite < 0 -> intensite = 0
+		- pour chaque canal (R, G, B) [couleurs entre 0.0 et 1.0] :
+				diffuse = couleur_objet * couleur_lampe * luminosite_lampe * intensite
+		- couleur_total = ambiante + (diffuse SI pas d'ombre)
+		- puis repasser chaque canal en 0..255 (en plafonnant à 255)
+
+	Couleur finale = ambiante + diffuse (SI lampe ET pas d'ombre)
+
+
+5.3 Additionner et colorier le pixel
+	Couleur finale = Couleur_objet × (Lumière_ambiante + Lumière_diffuse) (en bloquant chaque composante RGB à 255 maximum).
+6. on passe au pixel d'apres
+
+
+----------------------------
+
+
+	Pseudo-code Minirt :
+
+	main:
+    scene = parser(argv[1])                    ← jour 2
+    mlx, window, image = init_graphique()      ← jour 3
+
+    pour y de 0 à 599:
+        pour x de 0 à 799:
+            rayon = rayon_camera(x, y)         ← jour 3 (étape 4 de la théorie)
+            hit = intersection_la_plus_proche(rayon, scene)   ← jours 4 et 6
+            si hit existe:
+                couleur = ambiante
+                rayon_ombre = hit.point → lampe
+                si rien ne bloque rayon_ombre:               ← jour 5
+                    couleur += diffuse (dot product)
+            sinon:
+                couleur = noir
+            ecrire_pixel(image, x, y, couleur)
+
+    afficher(image)
+    boucle événements (ESC / croix → tout libérer, quitter)
+
+----------------------------
+
+La caméra : comment un pixel devient un rayon
+
+Sous-étape 1 : recentrer le pixel
+
+	1.1 faire en sorte que le centre de l'écran vaut (0, 0)
+		u (gauche <-> droite) : -1 tout à gauche, 0 au milieu, +1 tout à droite.
+		v (bas <-> haut) : -1 tout en bas, 0 au milieu, +1 tout en haut.
+
+	1.2.1 viser le centre du pixel
+		chaque pixel a un (x, y) c'est pas qu'un pixel mais un cree de (1 sur 1)
+		Son milieu est à x + 0.5 (et y + 0.5).
+		le rayon doit viser pile le milieu de la case
+
+	1.2.2 transformer l'ecran ex (800px, 600px) en -1 +1 en haut et en bas
+		1.2.2.1 transformer ta position en pourcentage (entre 0 et 1)
+			Sur un écran de 800 de large :
+			Tout à gauche (0) : 0 / 800 = 0 (0 % de l'écran)
+			Au milieu (400) : 400 / 800 = 0.5 (50 % de l'écran)
+			Tout à droite (800) : 800 / 800 = 1.0 (100 % de l'écran)
+			Là, on a un nombre entre 0 et 1.
+
+		1.2.2.2 décaler ce 0..1 pour qu'il aille de -1 à +1
+			Un intervalle de 0 à 1 a une largeur de 1.
+			Un intervalle de -1 à +1 a une largeur de 2
+				Donc pour passer de 0..1 à -1..+1 :
+					On multiplie par 2 pour avoir une largeur de 2 (ça donne entre 0 et 2).
+					On enlève 1 pour centrer autour de 0 (ça donne entre -1 et +1 ).
+		1.2.3 mettre le pixel (412, 263) sur l'axe (-1, +1)
+			On part de x = 412 sur une largeur de 800
+				Centre du pixe : 412 + 0.5
+				pourcentage de la largeur : 412.5 / 800 = 0.515625
+				Passage de 0..1 a (-1 + 1) qui fait *2 -1
+					(2 * 0.515625) -1 = +0.03125
+				apres on fait la meme pour la longeur
+		/!\ Calcule final
+			u = (2 × (x + 0.5) / largeur) − 1    (gauche/droite)
+			v = 1 − 2 × (y + 0.5) / hauteur          (haut/bas)
+
+Sous-étape 2 : le FOV — à quoi ressemble la grille devant la caméra ?
+	Objectif : si on agrandit la fov ne pas avoir de forme diforme mais conforme a la resolution 800/600 ou autre
+2.1.1 La FOV c'est lange qu'on regare, quand on ouvre les bras en grand on a l'angle
+	  L'angle est plus ou moins grand par exmeple 70°
+2.1.2 On coupe l'angle en 2 (70° / 2 = 35°) qui fait 2 triangle
+		La moitié vers la droite (ou vers le haut) fait 35°.
+		La moitié vers la gauche (ou vers le bas) fait aussi 35°.
+		Pourquoi / 2 : car le milieu est le 0
+		on fait la tangente(35) = 0.7 te dit : le bord s'éloigne de 0.7 par rapport au centre.
+
+2.1.3 Aspect ratio
+	Formuule : demi_largeur = demi_hauteur * (largeur / hauteur)
+		Exemple (demi_hauteur ≈ 0.7, image 800 × 600) :
+			demi_largeur ≈ 0.7 * (800 / 600) ≈ 0.7 * 1.333 ≈ 0.933
+
+			/!\ Calcule final
+				demi-hauteur de la grille = tan(FOV / 2)
+				demi-largeur = tan(FOV / 2) × (largeur / hauteur de l'image)
+
+3.1 Repère de la caméra
+	Objectif : transformer des directions abstraites (« à droite », « en haut ») en 3 fleches d'orientation camera
+	3 fleches :
+		forward : où la caméra regarde (devant elle).
+		right : la droite de la caméra (de son point de vue).
+		up : le haut de la caméra (de son point de vue).
+
+	3.1.1. Forward : C'est la direction de visée donnée dans le .rt pour la caméra C, normalisée (longueur 1).
+
+	3.1.2. right (droite) : - On croise forward avec la verticale du monde monde_up = (0, 1, 0) (flèche vers le haut dans la scène) :
+			right = normaliser(forward × monde_up)
+
+	3.1.3. up (haut de la caméra) :
+		- On croise right et forward pour obtenir le haut exact de la caméra :
+		up = right × forward
+
+4.0 assembler le rayon
+	direction = forward + u × demi-largeur × right + v × demi-hauteur × up
+	direction = normalise(direction)          ← opération ④, sinon t n'est pas une distance !
+	rayon = { origine = position_caméra,  direction }
+
+	Traduis-la en français :
+		1. Tu pars tout droit devant (forward, à 1 pas de la caméra).
+		2. Tu te décales à gauche ou à droite le long de right :
+			- si u > 0, tu vas vers la droite ; si u < 0, tu vas vers la gauche ;
+			- tu multiplies par demi_largeur pour que ça corresponde à la vraie largeur de ta grille à distance 1.
+		3. Tu te décales en haut ou en bas le long de up :
+			- si v > 0, tu montes ; si v < 0, tu descends ;
+			- tu multiplies par demi_hauteur pour que ça corresponde à la vraie hauteur de ta grille à distance 1.
+
+
+Resume :
+1. Les outils maths de base
+	- Vecteurs : points (x, y, z) ou directions, addition, soustraction (Arrivée - Départ), multiplication par un scalaire, norme (Pythagore) et normalisation (longueur 1, en évitant la division par zéro sur (0, 0, 0)).
+	- Produit scalaire (A · B) : donne un nombre pour mesurer l'alignement (> 0 même sens, 0 perpendiculaire à 90°, < 0 sens opposé), l'éclairage diffus et la norme au carré.
+	- Produit vectoriel (A × B) : donne un troisième vecteur à 90° des deux premiers, utilisé pour construire le repère de la caméra (forward, right, up).
+	- Équation du rayon : P(t) = O + t · D, où t est la distance le long du rayon (t > 0 devant la caméra, t <= 0 derrière ou sur l'origine).
+
+2. La logique d'un pixel (intersections & tri)
+	- Tester le rayon contre les objets (sp, pl, cy) pour récupérer les distances t.
+	- Ignorer t <= 0 et garder le plus petit t > 0 = l'objet le plus proche de la caméra, celui qu'on voit.
+
+3. La couleur au point d'impact
+	- Calculer le point d'impact P = O + best_t · D.
+	- Récupérer la normale N (flèche unitaire à 90° de la surface) : directe pour un plan, normaliser(P - centre) pour une sphère, et normaliser(P - C_proj) sur l'axe pour un cylindre.
+	- Mélanger lumière ambiante (A) + lumière diffuse (L, via N · vers_lumiere) uniquement s'il n'y a pas d'obstacle entre P et la lampe (test d'ombre), puis repasser sur 0..255.
+
+4. La caméra (d'un pixel (x, y) au rayon 3D)
+	- Recentrer le pixel au centre du carré (+ 0.5) entre -1 et +1, en inversant v pour que +1 soit en haut.
+	- Appliquer le FOV et l'aspect ratio (tan(FOV / 2) et largeur / hauteur) pour garder les bonnes proportions sur une grille placée à 1 unité devant la caméra.
+	- Construire le repère forward, right, up avec des produits vectoriels (en faisant attention au cas limite où forward est aligné avec (0, 1, 0)).
+	- Assembler et normaliser la direction du rayon depuis l'origine de la caméra.
+
+======================
+
+1. check le makefile
