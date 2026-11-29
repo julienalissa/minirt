@@ -406,4 +406,11 @@ Resume :
 1. check le makefile
 
 
---
+----------------------
+
+1. Le .h pour les couleur doit etre un int ajouter la struct
+2. check le raidus_sq : faire diviser par 2 et carree
+3. half_height
+4. ajouter le .gitignore
+5. ajouter le fichier direction dans le projet du dossier de mario
+

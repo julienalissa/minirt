@@ -26,7 +26,7 @@ typedef struct s_vec
 	double	z;
 }	t_vec;
 
-typedef t_vec	t_color;
+typedef t_vec	t_color; //
 
 typedef struct s_sphere
 {
