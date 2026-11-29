@@ -1,10 +1,32 @@
 #include "minirt.h"
 
+static int	valid_vector_format(char *str)
+{
+	int	index;
+	int	nb_commas;
+
+	index = 0;
+	nb_commas = 0;
+	while (str[index])
+	{
+		if (str[index] == ',')
+		{
+			if (index == 0 || !str[index + 1] || str[index + 1] == ',')
+				return (0);
+			nb_commas++;
+		}
+		index++;
+	}
+	return (nb_commas == 2);
+}
+
 int	parse_vector(char *str, double min, double max, t_vec *vec)
 {
 	char	**parts;
 	int		error_code;
 
+	if (!valid_vector_format(str))
+		return (-1);
 	parts = ft_split(str, ',');
 	if (!parts)
 		return (parse_error("Error malloc"));
@@ -36,12 +58,6 @@ int	parse_color(char *str, t_color *color)
 	return (0);
 }
 
-/*
-** Pour les vecteurs "normalises" du .rt (normale, axe, direction) :
-** intervalle [-1,1], vecteur non nul (sinon division par zero),
-** puis normalisation forcee : longueur 1 garantie meme si le
-** fichier n'est pas parfait (ex: 0.9,0.9,0.9 est accepte et corrige).
-*/
 int	parse_orientation(char *str, t_vec *vec)
 {
 	int	error_code;

@@ -404,3 +404,6 @@ Resume :
 ======================
 
 1. check le makefile
+
+
+--

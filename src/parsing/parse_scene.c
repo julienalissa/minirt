@@ -87,8 +87,9 @@ int	parse_scene(char *filename, t_scene *scene)
 	ft_bzero(scene, sizeof(t_scene));
 	error_code = read_rt_file(fd, scene);
 	close(fd);
+	if (error_code == 0)
+		error_code = check_mandatory_elements(scene);
 	if (error_code != 0)
-		return (-1);
-	error_code = check_mandatory_elements(scene);
+		free_scene(scene);
 	return (error_code);
 }

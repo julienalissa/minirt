@@ -3,11 +3,14 @@
 
 # include <stdlib.h>
 # include <stdio.h>
-# include <fcntl.h> // open
+# include <fcntl.h>
 # include <math.h>
+# include <X11/X.h>
+# include <X11/keysym.h>
 # include "../libft/libft.h"
 # include "../get_next_line/get_next_line.h"
 # include "../minilibx-linux/mlx.h"
+
 
 # define WIN_WIDTH 800
 # define WIN_HEIGHT 600
@@ -72,6 +75,14 @@ typedef struct s_scene
 	t_cylinder	*cylinders;
 }	t_scene;
 
+typedef struct s_global
+{
+	t_scene	scene;
+	void	*mlx;
+	void	*window;
+	void	*image;
+}	t_global;
+
 int		parse_scene(char *filename, t_scene *scene);
 int		split_line_and_put_element(char *line, t_scene *scene);
 int		parse_error(char *msg);
@@ -83,16 +94,13 @@ int		parse_color(char *str, t_color *color);
 int		parse_orientation(char *str, t_vec *vec);
 void	free_scene(t_scene *scene);
 
-/* vec3 */
 double	vec_length(t_vec v);
 t_vec	vec_normalize(t_vec v);
 
-/* listes d'objets */
 void	add_sphere_back(t_scene *scene, t_sphere *sp);
 void	add_plane_back(t_scene *scene, t_plane *pl);
 void	add_cylinder_back(t_scene *scene, t_cylinder *cy);
 
-/* parseurs des 6 elements (etape 4) */
 int		parse_ambient(char **word_split, t_scene *scene);
 int		parse_camera(char **word_split, t_scene *scene);
 int		parse_light(char **word_split, t_scene *scene);
