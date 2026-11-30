@@ -5,11 +5,8 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include <math.h>
-# include <X11/X.h>
-# include <X11/keysym.h>
-# include "../libft/libft.h"
+# include "..//libft/libft.h"
 # include "../get_next_line/get_next_line.h"
-# include "../minilibx-linux/mlx.h"
 
 
 # define WIN_WIDTH 800
@@ -18,7 +15,7 @@
 # define COORD_LIMIT 1000000.0
 # define MIN_SIZE 0.000001 
 
-typedef struct s_color //faire comme ceci pour les int
+typedef struct s_color
 {
 	int	r;
 	int	g;
@@ -31,8 +28,6 @@ typedef struct s_vec
 	double	y;
 	double	z;
 }	t_vec;
-
-typedef t_vec; //
 
 typedef struct s_sphere
 {

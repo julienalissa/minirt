@@ -1,4 +1,4 @@
-#include "minirt.h"
+#include "../minirt.h"
 
 double	vec_length(t_vec v)
 {

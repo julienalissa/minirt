@@ -1,4 +1,4 @@
-#include "minirt.h"
+#include "../minirt.h"
 
 void	add_sphere_back(t_scene *scene, t_sphere *sp)
 {

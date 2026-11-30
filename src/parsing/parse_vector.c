@@ -1,4 +1,4 @@
-#include "minirt.h"
+#include "../minirt.h"
 
 static int	valid_vector_format(char *str)
 {
@@ -44,17 +44,18 @@ int	parse_vector(char *str, double min, double max, t_vec *vec)
 	return (error_code);
 }
 
-
+// @Julien, this is very dirty, please make a proper parsing
 int	parse_color(char *str, t_color *color)
 {
 	int	error_code;
+	t_vec	vector;
 
-	error_code = parse_vector(str, 0.0, 255.0, color);
+	error_code = parse_vector(str, 0.0, 255.0, &vector);
 	if (error_code != 0)
 		return (error_code);
-	color->x = color->x / 255.0;
-	color->y = color->y / 255.0;
-	color->z = color->z / 255.0;
+	color->r = vector.x;
+	color->g = vector.y;
+	color->b = vector.z;
 	return (0);
 }
 
