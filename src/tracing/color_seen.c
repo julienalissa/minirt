@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 16:15:37 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 11:51:46 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:23:19 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ t_vec	move(t_vec *start, t_dir *direction, float coeff);
 void	loop(t_ray *ray, t_surface *surf, float *coeff, t_point_seen *res)
 {
 	float	candidate;
-	t_sp	*sphere;
 
 	while (surf->data)
 	{
@@ -28,15 +27,12 @@ void	loop(t_ray *ray, t_surface *surf, float *coeff, t_point_seen *res)
 			if (*coeff == -1.f || candidate < *coeff)
 			{
 				*coeff = candidate;
-				res->surface = surf;
+				res->surface.data = surf->data;
+				res->surface.type = surf->type;
 			}
 		}
 		if (surf->type == SP)
-		{
-			sphere = surf->data;
-			surf->data = sphere->next;
-		}
-			// surf->data = ((t_sp *)(surf->data))->next;
+			surf->data = ((t_sp *)(surf->data))->next;
 		else if (surf->type == PL)
 			surf->data = ((t_pl *)(surf->data))->next;
 		else if (surf->type == CY)
@@ -76,7 +72,7 @@ int	color_at_point(t_ctx *ctx, t_point_seen *point, t_dir *dir, t_color *res)
 
 	(void) ctx;
 	(void) dir;
-	surf = point->surface;
+	surf = &point->surface;
 	if (surf->type == SP)
 		*res = ((t_sp *)(surf->data))->color;
 	else if (surf->type == PL)

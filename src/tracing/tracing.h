@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 17:32:14 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/01 07:25:00 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:37:01 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ typedef struct s_ray
 typedef struct s_point_seen
 {
 	t_vec			point;
-	t_surface		*surface;
+	t_surface		surface;
 }					t_point_seen;
 
 #endif
