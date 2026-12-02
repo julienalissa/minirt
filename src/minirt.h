@@ -13,71 +13,9 @@
 # define WIN_HEIGHT 600
 
 # define COORD_LIMIT 1000000.0
-# define MIN_SIZE 0.000001 
+# define MIN_SIZE 0.000001
 
-typedef struct s_color
-{
-	int	r;
-	int	g;
-	int	b;
-}		t_color;
-
-typedef struct s_vec
-{
-	double	x;
-	double	y;
-	double	z;
-}	t_vec;
-
-typedef struct s_sphere
-{
-	t_vec			center;
-	double			diameter;
-	double			radius_sq; // ajouter cela
-	t_color			color;
-	struct s_sphere	*next;
-}	t_sphere;
-
-typedef struct s_plane
-{
-	t_vec			point;
-	t_vec			normal;
-	t_color			color;
-	struct s_plane	*next;
-}	t_plane;
-
-typedef struct s_cylinder
-{
-	t_vec				center;
-	t_vec				axis;
-	double				diameter;
-	double			radius_sq; // ajouter cela
-	double				height;
-	double				half_height; //ajouter cela
-	t_color				color;
-	struct s_cylinder	*next;
-}	t_cylinder;
-
-typedef struct s_scene
-{
-	int		has_ambient;
-	double	ambient_ratio;
-	t_color	ambient_color;
-
-	int		has_camera;
-	t_vec	camera_pos;
-	t_vec	camera_dir;
-	double	camera_fov;
-
-	int		has_light;
-	t_vec	light_pos;
-	double	light_ratio;
-	t_color	light_color;
-
-	t_sphere	*spheres;
-	t_plane		*planes;
-	t_cylinder	*cylinders;
-}	t_scene;
+# include "objects.h"
 
 typedef struct s_global
 {

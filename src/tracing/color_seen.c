@@ -6,41 +6,65 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 16:15:37 by marhuber          #+#    #+#             */
-/*   Updated: 2026/11/27 20:23:39 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:51:46 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../main.h"
+#include "../objects.h"
 #include "tracing.h"
 
 int		intsect(t_vec *start, t_dir *direction, t_surface *surf, float *res);
 t_vec	move(t_vec *start, t_dir *direction, float coeff);
 
-int	first_point(t_ctx *ctx, t_dir *direction, t_point_seen *res)
+void	loop(t_ray *ray, t_surface *surf, float *coeff, t_point_seen *res)
 {
-	t_list_surface	*iterator;
-	t_surface		*surface;
-	float			coeff;
-	float			candidate;
+	float	candidate;
+	t_sp	*sphere;
 
-	coeff = -1.f;
-	iterator = ctx->surfaces;
-	while (iterator)
+	while (surf->data)
 	{
-		surface = iterator->content;
-		if (intsect(&ctx->camera, direction, surface, &candidate) == 1)
+		if (intsect(&ray->start, &ray->dir, surf, &candidate) == 1)
 		{
-			if (coeff == -1.f || candidate < coeff)
+			if (*coeff == -1.f || candidate < *coeff)
 			{
-				coeff = candidate;
-				res->surface = surface;
+				*coeff = candidate;
+				res->surface = surf;
 			}
 		}
-		iterator = iterator->next;
+		if (surf->type == SP)
+		{
+			sphere = surf->data;
+			surf->data = sphere->next;
+		}
+			// surf->data = ((t_sp *)(surf->data))->next;
+		else if (surf->type == PL)
+			surf->data = ((t_pl *)(surf->data))->next;
+		else if (surf->type == CY)
+			surf->data = ((t_cy *)(surf->data))->next;
 	}
+}
+
+int	first_point(t_ctx *ctx, t_dir *direction, t_point_seen *res)
+{
+	t_ray		ray;
+	t_surface	surf;
+	float		coeff;
+
+	ray.start = ctx->camera_pos;
+	ray.dir	= *direction;
+	coeff = -1.f;
+	surf.data = ctx->spheres;
+	surf.type = SP;
+	loop(&ray, &surf, &coeff, res);
+	surf.data = ctx->planes;
+	surf.type = PL;
+	loop(&ray, &surf, &coeff, res);
+	surf.data = ctx->cylinders;
+	surf.type = CY;
+	loop(&ray, &surf, &coeff, res);
 	if (coeff > -1.f)
 	{
-		res->point = move(&ctx->camera, direction, coeff);
+		res->point = move(&ctx->camera_pos, direction, coeff);
 		return (1);
 	}
 	return (0);

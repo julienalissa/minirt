@@ -1,11 +1,23 @@
 #include "../minirt.h"
 
+t_vec	difference(t_vec *minuend, t_vec *substrahend)
+{
+	t_vec	res;
+
+	res.x = minuend->x - substrahend->x;
+	res.y = minuend->y - substrahend->y;
+	res.z = minuend->z - substrahend->z;
+	return (res);
+}
+
+float	scalar_pr(t_vec *a, t_vec *b)
+{
+	return (a->x * b->x + a->y * b->y + a->z * b->z);
+}
+
 double	vec_length(t_vec v)
 {
-	double	squared;
-
-	squared = v.x * v.x + v.y * v.y + v.z * v.z;
-	return (sqrt(squared));
+	return (sqrt(scalar_pr(&v, &v)));
 }
 
 t_vec	vec_normalize(t_vec v)

@@ -21,7 +21,11 @@ SRCS		= src/main.c \
 			  src/parsing/parse_cylinder.c \
 			  src/parsing/obj_list.c \
 			  src/parsing/free_scene.c \
+			  src/tracing/color_seen.c \
+			  src/tracing/intersections.c \
+			  src/tracing/intersections_cy.c \
 			  src/vec3/vec3_ops.c \
+			  src/vec3/direction.c \
 			  get_next_line/get_next_line.c \
 			  get_next_line/get_next_line_utils.c
 
@@ -52,4 +56,4 @@ test:
 	./$(NAME) scenes/test.rt
 
 vtest:
-	valgrind ./$(NAME) scenes/test.rt
+	valgrind  --track-origins=yes ./$(NAME) scenes/test.rt
