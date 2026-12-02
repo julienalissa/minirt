@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:00:32 by marhuber          #+#    #+#             */
-/*   Updated: 2026/11/30 12:00:54 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:05:19 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ typedef struct s_cylinder
 	t_vec				center;
 	t_vec				axis;
 	double				diameter;
-	double			radius_sq; // ajouter cela
+	double				radius_sq; // ajouter cela
 	double				height;
 	double				half_height; //ajouter cela
 	t_color				color;
@@ -58,19 +58,19 @@ typedef struct s_cylinder
 
 typedef struct s_scene
 {
-	int		has_ambient;
-	double	ambient_ratio;
-	t_color	ambient_color;
+	int			has_ambient;
+	double		ambient_ratio;
+	t_color		ambient_color;
 
-	int		has_camera;
-	t_vec	camera_pos;
-	t_vec	camera_dir;
-	double	camera_fov;
+	int			has_camera;
+	t_vec		camera_pos;
+	t_vec		camera_dir;
+	double		camera_fov;
 
-	int		has_light;
-	t_vec	light_pos;
-	double	light_ratio;
-	t_color	light_color;
+	int			has_light;
+	t_vec		light_pos;
+	double		light_ratio;
+	t_color		light_color;
 
 	t_sphere	*spheres;
 	t_plane		*planes;

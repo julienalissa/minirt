@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 16:15:37 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 19:23:19 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:57:23 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	first_point(t_ctx *ctx, t_dir *direction, t_point_seen *res)
 	float		coeff;
 
 	ray.start = ctx->camera_pos;
-	ray.dir	= *direction;
+	ray.dir = *direction;
 	coeff = -1.f;
 	surf.data = ctx->spheres;
 	surf.type = SP;
@@ -92,7 +92,7 @@ int	color_seen(t_ctx *ctx, t_dir *direction, t_color *result)
 	}
 	else
 	{
-		(void) ctx;// just ambient lighting  
+		*result = ctx->ambient_color;
 	}
 	return (0);
 }

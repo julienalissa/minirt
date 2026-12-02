@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 17:32:14 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 17:37:01 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:55:55 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,11 @@
 
 float	scalar_pr(t_vec *a, t_vec *b);
 
-typedef t_vec t_dir;
-typedef t_scene t_ctx;
-typedef t_sphere t_sp;
-typedef t_plane t_pl;
-typedef t_cylinder t_cy;
-
-
+typedef t_vec		t_dir;
+typedef t_scene		t_ctx;
+typedef t_sphere	t_sp;
+typedef t_plane		t_pl;
+typedef t_cylinder	t_cy;
 
 typedef enum e_surface_type
 {
@@ -48,7 +46,6 @@ typedef struct s_ray
 	t_vec	start;
 	t_dir	dir;
 }			t_ray;
-
 
 typedef struct s_point_seen
 {
