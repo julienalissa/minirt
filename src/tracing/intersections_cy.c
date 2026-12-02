@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 15:35:22 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/01 06:56:27 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:55:31 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,25 +60,28 @@ int	is_part(t_vec *start, t_dir *direction, t_cy *cyl, float coeff)
 * returns 0 if there are no intersections
 * returns 3 if a segment of the ray is part of the clynder
 */
-int	intsect_cy(t_vec *start, t_dir *direction, t_cy *cyl, float res[2])
+int	intsect_cy(t_vec *start, t_dir *dir, t_cy *cyl, float res[2])
 {
-	int		i;
-	int		j;
 	int		n;
 
-	n = int_inf_cyl(start, direction, cyl, res);
-	i = n;
-	j = 0;
-	while (i > 0 || j < n)
+	n = int_inf_cyl(start, dir, cyl, res);
+	if (n == 1 && !is_part(start, dir, cyl, res[0]))
+		n--;
+	else if (n == 2)
 	{
-		if (is_part(start, direction, cyl, res[j]))
-			j++;
+		if (is_part(start, dir, cyl, res[0]))
+		{
+			if (!is_part(start, dir, cyl, res[1]))
+				n--;
+		}
 		else
 		{
-			i--;
-			if (i > 0)
-				res[0] = res [1];
+			n--;
+			if (is_part(start, dir, cyl, res[1]))
+				res[0] = res[1];
+			else
+				n--;
 		}
 	}
-	return (i);
+	return (n);
 }

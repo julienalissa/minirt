@@ -13,12 +13,8 @@ static void test(t_global *global)
 {
 	t_color		result;
 
-	result = global->scene.spheres->color;
-	printf("Color first sphere is: %d, %d, %d.\n", result.r, result.g, result.b);
-	result = global->scene.spheres->next->color;
-	printf("Color first sphere is: %d, %d, %d.\n", result.r, result.g, result.b);
 	color_seen(&global->scene, &global->scene.camera_dir, &result);
-	printf("Color seen is: %d, %d, %d.\n", result.r, result.g, result.b);
+	printf("The color of the object seen by the camera (center) is: %d, %d, %d.\n", result.r, result.g, result.b);
 }
 
 int	main(int argc, char **argv)
