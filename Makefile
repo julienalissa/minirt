@@ -41,7 +41,7 @@ $(LIBFT):
 	make -C $(LIBFT_DIR)
 
 clean:
-	rm -rf $(OBJ_DIR)
+	rm -rf $(OBJS)
 	make -C $(LIBFT_DIR) clean
 
 fclean: clean
