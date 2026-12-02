@@ -12,6 +12,8 @@ static int	fill_cylinder(char **w, t_cylinder *cy)
 		return (parse_error("cylinder invalid height (must be > 0)"));
 	if (parse_color(w[5], &cy->color) != 0)
 		return (parse_error("cylinder invalid color"));
+	cy->half_height = cy->height / 2.f;
+	cy->radius_sq = cy->diameter * cy->diameter / 4.f;
 	return (0);
 }
 

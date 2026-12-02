@@ -52,8 +52,10 @@ re: fclean all
 
 .PHONY: all clean fclean re
 
-test:
-	./$(NAME) scenes/test.rt
+TESTFILENAME = simple
 
-vtest:
-	valgrind  --track-origins=yes ./$(NAME) scenes/test.rt
+test: all
+	./$(NAME) scenes/$(TESTFILENAME).rt
+
+vtest: all
+	valgrind  --track-origins=yes ./$(NAME) scenes/$(TESTFILENAME).rt
