@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:37:34 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/05 09:41:25 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/05 10:07:51 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,12 @@ int	lambert_component(t_ctx *ctx, t_point_seen *point, t_color *res)
 	t_dir	to_light;
 	float	cos;
 
+	if (!ctx->has_light)
+	{
+		res->r = 0.f;
+		res->g = 0.f;
+		res->b = 0.f;
+	}
 	if (normal_at_point(&ctx->camera_pos, point, &normal))
 		return (1);
 	if (direction_a2b(&point->point, &ctx->light_pos, &to_light))
@@ -59,8 +65,8 @@ int	lambert_component(t_ctx *ctx, t_point_seen *point, t_color *res)
 	cos = scalar_pr(&normal, &to_light);
 	if (cos < 0)
 		cos = 0;
-	res->r = cos * ctx->light_color.r;
-	res->g = cos * ctx->light_color.g;
-	res->b = cos * ctx->light_color.b;
+	res->r = cos * ctx->light_color.r * ctx->light_ratio;
+	res->g = cos * ctx->light_color.g * ctx->light_ratio;
+	res->b = cos * ctx->light_color.b * ctx->light_ratio;
 	return (0);
 }
