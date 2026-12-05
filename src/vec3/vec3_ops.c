@@ -6,11 +6,18 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:59:59 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 20:00:03 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:10:52 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minirt.h"
+
+void	factor(t_vec *vector, float factor)
+{
+	vector->x *= factor;
+	vector->y *= factor;
+	vector->z *= factor;
+}
 
 t_vec	difference(t_vec *minuend, t_vec *substrahend)
 {

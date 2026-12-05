@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 12:00:32 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 20:05:19 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/04 19:37:37 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 
 typedef struct s_color
 {
-	int	r;
-	int	g;
-	int	b;
+	float	r;
+	float	g;
+	float	b;
 }		t_color;
 
 typedef struct s_vec

@@ -44,7 +44,6 @@ int	parse_vector(char *str, double min, double max, t_vec *vec)
 	return (error_code);
 }
 
-// @Julien, this is very dirty, please make a proper parsing
 int	parse_color(char *str, t_color *color)
 {
 	int	error_code;
@@ -53,9 +52,9 @@ int	parse_color(char *str, t_color *color)
 	error_code = parse_vector(str, 0.0, 255.0, &vector);
 	if (error_code != 0)
 		return (error_code);
-	color->r = vector.x;
-	color->g = vector.y;
-	color->b = vector.z;
+	color->r = vector.x / 255.f;
+	color->g = vector.y / 255.f;
+	color->b = vector.z / 255.f;
 	return (0);
 }
 

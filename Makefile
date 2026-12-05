@@ -22,6 +22,7 @@ SRCS		= src/main.c \
 			  src/parsing/obj_list.c \
 			  src/parsing/free_scene.c \
 			  src/tracing/color_seen.c \
+			  src/tracing/lambert.c \
 			  src/tracing/intersections.c \
 			  src/tracing/intersections_cy.c \
 			  src/vec3/vec3_ops.c \

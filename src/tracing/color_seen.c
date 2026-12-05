@@ -6,15 +6,15 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 16:15:37 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 19:57:23 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/05 09:42:20 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../objects.h"
 #include "tracing.h"
 
 int		intsect(t_vec *start, t_dir *direction, t_surface *surf, float *res);
 t_vec	move(t_vec *start, t_dir *direction, float coeff);
+int		lambert_component(t_ctx *ctx, t_point_seen *point, t_color *res);
 
 void	loop(t_ray *ray, t_surface *surf, float *coeff, t_point_seen *res)
 {
@@ -66,19 +66,39 @@ int	first_point(t_ctx *ctx, t_dir *direction, t_point_seen *res)
 	return (0);
 }
 
-int	color_at_point(t_ctx *ctx, t_point_seen *point, t_dir *dir, t_color *res)
+int	what_color(t_surface *surf, t_color *res)
 {
-	t_surface	*surf;
-
-	(void) ctx;
-	(void) dir;
-	surf = &point->surface;
 	if (surf->type == SP)
 		*res = ((t_sp *)(surf->data))->color;
 	else if (surf->type == PL)
 		*res = ((t_pl *)(surf->data))->color;
 	else if (surf->type == CY)
 		*res = ((t_cy *)(surf->data))->color;
+	else
+		return (1);
+	return (0);
+}
+
+int	color_at_point(t_ctx *ctx, t_point_seen *point, t_dir *dir, t_color *res)
+{
+	t_color	surf_col;
+
+	(void)dir;
+	if (lambert_component(ctx, point, res))
+		return (1);
+	res->r += ctx->ambient_color.r * ctx->ambient_ratio;
+	res->g += ctx->ambient_color.g * ctx->ambient_ratio;
+	res->b += ctx->ambient_color.b * ctx->ambient_ratio;
+	what_color(&point->surface, &surf_col);
+	res->r *= surf_col.r;
+	res->g *= surf_col.g;
+	res->b *= surf_col.b;
+	if (res->r > 1)
+		res->r = 1;
+	if (res->g > 1)
+		res->g = 1;
+	if (res->b > 1)
+		res->b = 1;
 	return (0);
 }
 
@@ -92,7 +112,9 @@ int	color_seen(t_ctx *ctx, t_dir *direction, t_color *result)
 	}
 	else
 	{
-		*result = ctx->ambient_color;
+		result->r = 0.f;
+		result->g = 0.f;
+		result->b = 0.f;
 	}
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:00:27 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 20:03:23 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/04 23:10:57 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static void	test(t_global *global)
 
 	str = "The color of the object seen by the camera (center) is";
 	color_seen(&global->scene, &global->scene.camera_dir, &result);
-	printf("%s:\n %d, %d, %d.\n", str, result.r, result.g, result.b);
+	printf("%s:\n %f, %f, %f.\n", str, result.r, result.g, result.b);
 }
 
 int	main(int argc, char **argv)
