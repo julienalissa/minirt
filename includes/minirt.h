@@ -30,7 +30,12 @@ typedef struct s_vec
 	double	z;
 }	t_vec;
 
-typedef t_vec	t_color;
+typedef struct s_color
+{
+	float	r;
+	float	g;
+	float	b;
+}	t_color;
 
 typedef struct s_ray
 {
