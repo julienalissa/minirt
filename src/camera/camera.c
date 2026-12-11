@@ -6,8 +6,8 @@ static t_vec	camera_right(t_vec forward)
 	t_vec	right;
 
 	world_up.x = 0;
-	world_up.y = 1;
-	world_up.z = 0;
+	world_up.y = 0;
+	world_up.z = 1;
 	right = vec_cross(forward, world_up);
 	right = vec_normalize(right);
 	return (right);
