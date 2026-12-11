@@ -1,4 +1,4 @@
-#include "minirt.h"
+#include "../minirt.h"
 
 static int	check_rt_file(char *filename)
 {

@@ -1,4 +1,4 @@
-#include "minirt.h"
+#include "../minirt.h"
 
 static int	valid_vector_format(char *str)
 {
@@ -43,7 +43,6 @@ int	parse_vector(char *str, double min, double max, t_vec *vec)
 	free_split(parts);
 	return (error_code);
 }
-
 
 int	parse_color(char *str, t_color *color)
 {

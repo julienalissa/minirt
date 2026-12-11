@@ -1,4 +1,4 @@
-#include "minirt.h"
+#include "../minirt.h"
 
 static int	fill_sphere(char **w, t_sphere *sp)
 {
@@ -8,6 +8,7 @@ static int	fill_sphere(char **w, t_sphere *sp)
 		return (parse_error("sphere invalid diameter"));
 	if (parse_color(w[3], &sp->color) != 0)
 		return (parse_error("sphere invalid color"));
+	sp->radius_sq = sp->diameter * sp->diameter / 4.f;
 	return (0);
 }
 
