@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:37:34 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/11 16:30:15 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:55:17 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,9 @@ int	normal_at_point(t_vec *camera_pos, t_point_seen *point_seen, t_vec *res)
 		vector = ((t_cy *)(surf->data))->axis;
 		factor(&vector, scalar_pr(&vector, res));
 		*res = difference(res, &vector);
+		vector = difference(camera_pos, point);
+		if (scalar_pr(&vector, res) < 0)
+			factor(res, -1.f);		
 		return (create_dir(res, res));
 	}
 	return (1);
@@ -107,7 +110,7 @@ int	lambert_component(t_ctx *ctx, t_point_seen *point, t_color *res)
 	if (cos == 0.f)
 		return (putendl_err("light is on one of the surfaces"), 1);
 	factor(&from_light, 1 / cos);
-	if (first_point(ctx, &ctx->light_pos, &from_light) < cos - 0.0001f)
+	if (first_point(ctx, &ctx->light_pos, &from_light) < cos - 0.001f)
 		return (0);
 	if (normal_at_point(&ctx->camera_pos, point, &normal))
 		return (1);

@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 15:35:22 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/11 21:25:06 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:33:56 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,9 @@ int	is_part(t_vec *start, t_dir *direction, t_cy *cyl, float coeff)
 	point = move(start, direction, coeff);
 	center2p = difference(&point, &cyl->center);
 	p_dist = scalar_pr(&center2p, (t_vec *)&cyl->axis);
-	if (p_dist * p_dist > cyl->half_height)
+	if (p_dist < 0)
+		p_dist *= -1;
+	if (p_dist > cyl->half_height)
 		return (0);
 	return (1);
 }
