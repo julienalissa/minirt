@@ -22,7 +22,7 @@ static void	put_pixel(t_image *img, int x, int y, int color)
 	*(int *)(img->data + offset) = color;
 }
 
-static void	render_line(t_global *global, t_image *img, t_camera *cam, int y)
+static int	render_line(t_global *global, t_image *img, t_camera *cam, int y)
 {
 	t_ray	ray;
 	t_color	color;
@@ -32,13 +32,15 @@ static void	render_line(t_global *global, t_image *img, t_camera *cam, int y)
 	while (x < WIN_WIDTH)
 	{
 		ray = ray_camera(cam, x, y);
-		color_seen(&global->scene, &ray.direction, &color);
+		if (color_seen(&global->scene, &ray.direction, &color))
+			return (1);
 		put_pixel(img, x, y, color_to_int(&color));
 		x++;
 	}
+	return (0);
 }
 
-void	render(t_global *global)
+int	render(t_global *global)
 {
 	t_image		img;
 	t_camera	cam;
@@ -46,7 +48,7 @@ void	render(t_global *global)
 
 	img.img = mlx_new_image(global->mlx, WIN_WIDTH, WIN_HEIGHT);
 	if (!img.img)
-		return ;
+		return (1);
 	img.data = mlx_get_data_addr(img.img, &img.bits_per_pixel,
 			&img.line_length, &img.endian);
 	global->image = img.img;
@@ -54,8 +56,10 @@ void	render(t_global *global)
 	y = 0;
 	while (y < WIN_HEIGHT)
 	{
-		render_line(global, &img, &cam, y);
+		if (render_line(global, &img, &cam, y))
+			return (1);
 		y++;
 	}
 	mlx_put_image_to_window(global->mlx, global->window, img.img, 0, 0);
+	return (0);
 }

@@ -66,7 +66,12 @@ int	main(int argc, char **argv)
 		free_global(&global);
 		return (1);
 	}
-	render(&global);
+	if (render(&global))
+	{
+		printf("Error\nrender error\n");
+		free_global(&global);
+		return (1);
+	}
 	mlx_hook(global.window, KeyPress, KeyPressMask, key_press, &global);
 	mlx_hook(global.window, DestroyNotify, 0, close_window, &global);
 	mlx_loop(global.mlx);

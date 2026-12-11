@@ -74,7 +74,7 @@ t_vec	vec_normalize(t_vec v);
 t_camera	init_camera(t_scene *scene);
 t_ray		ray_camera(t_camera *cam, int x, int y);
 int			color_seen(t_scene *scene, t_vec *direction, t_color *result);
-void		render(t_global *global);
+int			render(t_global *global);
 
 void	add_sphere_back(t_scene *scene, t_sphere *sp);
 void	add_plane_back(t_scene *scene, t_plane *pl);
