@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 16:15:37 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/11 15:08:24 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:58:21 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int		intsect(t_vec *start, t_dir *direction, t_surface *surf, float *res);
 t_vec	move(t_vec *start, t_dir *direction, float coeff);
 int		lambert_component(t_ctx *ctx, t_point_seen *point, t_color *res);
 
-void	loop(t_ray *ray, t_surface *surf, float *coeff, t_point_seen *res)
+static void	loop(t_ray *ray, t_surface *surf, float *coeff, t_point_seen *res)
 {
 	float	candidate;
 
@@ -40,7 +40,7 @@ void	loop(t_ray *ray, t_surface *surf, float *coeff, t_point_seen *res)
 	}
 }
 
-int	first_point(t_ctx *ctx, t_dir *direction, t_point_seen *res)
+static int	first_point(t_ctx *ctx, t_dir *direction, t_point_seen *res)
 {
 	t_ray		ray;
 	t_surface	surf;
