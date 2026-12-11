@@ -6,10 +6,11 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 15:35:22 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 19:55:31 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:25:06 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "objects.h"
 #include "tracing.h"
 
 t_vec	difference(t_vec *minuend, t_vec *substrahend);
@@ -29,7 +30,7 @@ int	int_inf_cyl(t_vec *start, t_dir *direction, t_cy *cyl, float res[2])
 	c = scalar_pr(&center2st, (t_vec *)&cyl->axis);
 	b = scalar_pr((t_vec *)direction, &center2st);
 	b = 2 * (b - a * c);
-	a = 1 - a;
+	a = 1 - a * a;
 	c = scalar_pr(&center2st, &center2st) - c * c;
 	c = c - cyl->radius_sq;
 	return (solve_quadratic_eq(a, b, c, res));
@@ -39,10 +40,12 @@ int	is_part(t_vec *start, t_dir *direction, t_cy *cyl, float coeff)
 {
 	t_vec	point;
 	t_vec	center2p;
+	float	p_dist;
 
 	point = move(start, direction, coeff);
 	center2p = difference(&point, &cyl->center);
-	if (scalar_pr(&center2p, (t_vec *)&cyl->axis) > cyl->half_height)
+	p_dist = scalar_pr(&center2p, (t_vec *)&cyl->axis);
+	if (p_dist * p_dist > cyl->half_height)
 		return (0);
 	return (1);
 }
