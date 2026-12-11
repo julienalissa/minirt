@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 16:15:37 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/11 11:37:31 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:08:24 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,8 @@ int	color_seen(t_ctx *ctx, t_dir *direction, t_color *result)
 
 	if (first_point(ctx, direction, &point))
 	{
-		color_at_point(ctx, &point, direction, result);
+		if (color_at_point(ctx, &point, direction, result))
+			return (1);
 	}
 	else
 	{

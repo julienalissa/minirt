@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:37:34 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/05 10:07:51 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:13:02 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ int		direction_a2b(t_vec *point_a, t_vec *point_b, t_vec *res);
 t_vec	difference(t_vec *minuend, t_vec *substrahend);
 void	factor(t_vec *vector, float factor);
 int		create_dir(t_vec *vector, t_vec *res);
+void	putendl_err(char *s);
 
 int	normal_at_point(t_vec *camera_pos, t_point_seen *point_seen, t_vec *res)
 {
@@ -61,7 +62,7 @@ int	lambert_component(t_ctx *ctx, t_point_seen *point, t_color *res)
 	if (normal_at_point(&ctx->camera_pos, point, &normal))
 		return (1);
 	if (direction_a2b(&point->point, &ctx->light_pos, &to_light))
-		return (1);
+		return (putendl_err("light is on one of the surfaces"), 1);
 	cos = scalar_pr(&normal, &to_light);
 	if (cos < 0)
 		cos = 0;
