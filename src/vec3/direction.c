@@ -6,13 +6,13 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 10:18:20 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/02 11:36:01 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:54:12 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
 #include <unistd.h>
-#include "../objects.h"
+#include "objects.h"
 
 float	scalar_pr(t_vec *a, t_vec *b);
 t_vec	difference(t_vec *minuend, t_vec *substrahend);

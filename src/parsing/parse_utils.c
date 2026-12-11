@@ -1,4 +1,4 @@
-#include "../minirt.h"
+#include "minirt.h"
 
 static int	is_space(char c)
 {

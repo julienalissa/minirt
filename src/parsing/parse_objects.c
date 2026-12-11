@@ -1,4 +1,4 @@
-#include "../minirt.h"
+#include "minirt.h"
 
 static int	fill_sphere(char **w, t_sphere *sp)
 {

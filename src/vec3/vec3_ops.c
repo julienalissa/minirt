@@ -6,11 +6,11 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:59:59 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/04 18:10:52 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:48:41 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minirt.h"
+#include "minirt.h"
 
 void	factor(t_vec *vector, float factor)
 {

@@ -1,4 +1,4 @@
-#include "../minirt.h"
+#include "minirt.h"
 
 int	parse_ambient(char **word_split, t_scene *scene)
 {

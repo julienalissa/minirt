@@ -1,4 +1,4 @@
-#include "../minirt.h"
+#include "minirt.h"
 
 static int	fill_cylinder(char **w, t_cylinder *cy)
 {

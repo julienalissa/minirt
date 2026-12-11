@@ -1,4 +1,4 @@
-#include "../minirt.h"
+#include "minirt.h"
 
 static int	valid_vector_format(char *str)
 {

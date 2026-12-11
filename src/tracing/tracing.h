@@ -6,14 +6,14 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 17:32:14 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/11 11:37:50 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:49:19 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef TRACING_H
 # define TRACING_H
 
-# include "../objects.h"
+# include "objects.h"
 
 float	scalar_pr(t_vec *a, t_vec *b);
 

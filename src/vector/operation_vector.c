@@ -47,25 +47,3 @@ t_vec	vec_cross(t_vec a, t_vec b)
 	res.z = a.x * b.y - a.y * b.x;
 	return (res);
 }
-
-double	vec_length(t_vec v)
-{
-	double	squared;
-	double	res;
-
-	squared = v.x * v.x + v.y * v.y + v.z * v.z;
-	res = sqrt(squared);
-	return (res);
-}
-
-t_vec	vec_normalize(t_vec v)
-{
-	double	len;
-	t_vec	res;
-
-	len = vec_length(v);
-	res.x = v.x / len;
-	res.y = v.y / len;
-	res.z = v.z / len;
-	return (res);
-}
