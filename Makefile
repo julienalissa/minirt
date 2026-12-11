@@ -32,6 +32,7 @@ SRCS		= src/main.c \
 			  src/vec3/direction.c \
 			  src/vec3/vec3_ops.c \
 			  src/vector/operation_vector.c \
+			  src/render/render.c \
 			  get_next_line/get_next_line.c \
 			  get_next_line/get_next_line_utils.c
 

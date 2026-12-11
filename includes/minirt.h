@@ -35,6 +35,15 @@ typedef struct s_camera
 	double	half_height;
 }	t_camera;
 
+typedef struct s_image
+{
+	void	*img;
+	char	*data;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
+}	t_image;
+
 typedef struct s_global
 {
 	t_scene	scene;
@@ -61,6 +70,11 @@ double	vec_dot(t_vec a, t_vec b);
 t_vec	vec_cross(t_vec a, t_vec b);
 double	vec_length(t_vec v);
 t_vec	vec_normalize(t_vec v);
+
+t_camera	init_camera(t_scene *scene);
+t_ray		ray_camera(t_camera *cam, int x, int y);
+int			color_seen(t_scene *scene, t_vec *direction, t_color *result);
+void		render(t_global *global);
 
 void	add_sphere_back(t_scene *scene, t_sphere *sp);
 void	add_plane_back(t_scene *scene, t_plane *pl);

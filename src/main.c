@@ -13,11 +13,10 @@
 #include "minirt.h"
 #include <stdio.h>
 
-int	color_seen(t_scene *ctx, t_vec *direction, t_color *result);
-
 static void	free_global(t_global *global)
 {
-	free_scene(&global->scene);
+	if (global->image)
+		mlx_destroy_image(global->mlx, global->image);
 	if (global->window)
 		mlx_destroy_window(global->mlx, global->window);
 	if (global->mlx)
@@ -25,6 +24,7 @@ static void	free_global(t_global *global)
 		mlx_destroy_display(global->mlx);
 		free(global->mlx);
 	}
+	free_scene(&global->scene);
 }
 
 static int	close_window(t_global *global)
@@ -40,16 +40,6 @@ static int	key_press(int key, t_global *global)
 	return (0);
 }
 
-static void	test(t_global *global)
-{
-	t_color	result;
-	char	*str;
-
-	str = "The color of the object seen by the camera (center) is";
-	color_seen(&global->scene, &global->scene.camera_dir, &result);
-	printf("%s:\n %f, %f, %f.\n", str, result.r, result.g, result.b);
-}
-
 int	main(int argc, char **argv)
 {
 	t_global	global;
@@ -62,7 +52,6 @@ int	main(int argc, char **argv)
 	ft_bzero(&global, sizeof(global));
 	if (parse_scene(argv[1], &global.scene) != 0)
 		return (1);
-	test(&global);
 	global.mlx = mlx_init();
 	if (!global.mlx)
 	{
@@ -77,6 +66,7 @@ int	main(int argc, char **argv)
 		free_global(&global);
 		return (1);
 	}
+	render(&global);
 	mlx_hook(global.window, KeyPress, KeyPressMask, key_press, &global);
 	mlx_hook(global.window, DestroyNotify, 0, close_window, &global);
 	mlx_loop(global.mlx);
