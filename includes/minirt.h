@@ -7,7 +7,9 @@
 # include <math.h>
 # include "../libft/libft.h"
 # include "../get_next_line/get_next_line.h"
-
+# include "../minilibx-linux/mlx.h"
+# include <X11/X.h>
+# include <X11/keysym.h>
 
 # define WIN_WIDTH 800
 # define WIN_HEIGHT 600
