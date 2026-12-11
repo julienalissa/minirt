@@ -47,14 +47,15 @@ int	parse_vector(char *str, double min, double max, t_vec *vec)
 
 int	parse_color(char *str, t_color *color)
 {
-	int	error_code;
+	t_vec	tmp;
+	int		error_code;
 
-	error_code = parse_vector(str, 0.0, 255.0, color);
+	error_code = parse_vector(str, 0.0, 255.0, &tmp);
 	if (error_code != 0)
 		return (error_code);
-	color->x = color->x / 255.0;
-	color->y = color->y / 255.0;
-	color->z = color->z / 255.0;
+	color->r = (int)tmp.x;
+	color->g = (int)tmp.y;
+	color->b = (int)tmp.z;
 	return (0);
 }
 

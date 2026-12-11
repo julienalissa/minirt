@@ -25,6 +25,7 @@ SRCS		= src/main.c \
 			  src/parsing/obj_list.c \
 			  src/parsing/free_scene.c \
 			  src/vec3/vec3_ops.c \
+		  src/camera/camera.c \
 			  get_next_line/get_next_line.c \
 			  get_next_line/get_next_line_utils.c
 

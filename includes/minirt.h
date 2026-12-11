@@ -19,6 +19,10 @@
 # define MIN_SIZE 0.000001
 
 
+# ifndef M_PI
+#  define M_PI 3.14159265358979323846
+# endif
+
 typedef struct s_vec
 {
 	double	x;
@@ -26,7 +30,28 @@ typedef struct s_vec
 	double	z;
 }	t_vec;
 
-typedef t_vec	t_color; //
+typedef struct s_color
+{
+	int	r;
+	int	g;
+	int	b;
+}	t_color;
+
+typedef struct s_ray
+{
+	t_vec	origin;
+	t_vec	direction;
+}	t_ray;
+
+typedef struct s_camera
+{
+	t_vec	origin;
+	t_vec	forward;
+	t_vec	right;
+	t_vec	up;
+	double	half_width;
+	double	half_height;
+}	t_camera;
 
 typedef struct s_sphere
 {
@@ -94,8 +119,16 @@ int		parse_color(char *str, t_color *color);
 int		parse_orientation(char *str, t_vec *vec);
 void	free_scene(t_scene *scene);
 
+t_vec	vec_add(t_vec a, t_vec b);
+t_vec	vec_sub(t_vec a, t_vec b);
+t_vec	vec_scale(t_vec v, double t);
+double	vec_dot(t_vec a, t_vec b);
+t_vec	vec_cross(t_vec a, t_vec b);
 double	vec_length(t_vec v);
 t_vec	vec_normalize(t_vec v);
+
+t_camera	init_camera(t_scene *scene);
+t_ray		ray_camera(t_camera *cam, int x, int y);
 
 void	add_sphere_back(t_scene *scene, t_sphere *sp);
 void	add_plane_back(t_scene *scene, t_plane *pl);

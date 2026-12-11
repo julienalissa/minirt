@@ -27,7 +27,7 @@ A.2 : 255,255,255 RGB donc blanc
 
 C : C -50,0,20 0,0,1 70
 C.1 : la Camera, X, Y, Z (-50,0,20)
-C.2 : (0,0,1) le vector la direction on regarde
+C.2 : (0,0,1) le vector la direction on regardex
 C.3 : 70 L'ouverture du cone de vision, petit (20), grand (120), Normale (70)
 
 L -40,0,30 0.7 255,255,255, c'est simplement une lumier
@@ -118,6 +118,12 @@ C'est quoi une vecteur ?  3 nombre (x, y, z). Permet de 2 choses differentes :
 		• D (Direction) = C'est vers où tu vises. Disons qu'à chaque seconde, ta flèche avance de 1 mètre tout droit. (Une Direction).
 		• t (la distance) = C'est le nombre de pas que fait la flèche.
 
+		//
+		O = le point de départ (la caméra)
+		D = la direction normalisée (longueur 1) c'est le V̂ du V̂ = V / |V|
+		t = le nombre de pas → et comme D fait 1 mètre, t = une vraie distance en mètres
+		//
+
 		Donc simplement pour savoir si on a toucher l'impact : on fait Départ + Distance × Direction = Point d'impact. et on donne cela a P(t)
 	But	Le but de l'équation P(t) = O + t * D est de transformer une simple distance (t) en une position précise (x, y, z) dans ton monde 3D.
 
@@ -149,6 +155,7 @@ C'est quoi une vecteur ?  3 nombre (x, y, z). Permet de 2 choses differentes :
 
 
 		Operation : le produit scalaire (dot product) — le ROI
+		c'est pour la lumiere comparer une droite a une autre
 		Objectif : sert à comparer deux flèches pour savoir si elles vont dans le même sens, se croisent à angle droit, ou s’opposent
 		Calcule : A · B = ax*bx + ay*by + az*bz
 		(1, 2, 3) · (10, 20, 30) = 1*10 + 2*20 + 3*30 = 10 + 40 + 90 = 140
@@ -378,7 +385,12 @@ Sous-étape 2 : le FOV — à quoi ressemble la grille devant la caméra ?
 			- si v > 0, tu montes ; si v < 0, tu descends ;
 			- tu multiplies par demi_hauteur pour que ça corresponde à la vraie hauteur de ta grille à distance 1.
 
+res assembler :
+1. Pars devant toi :        forward                          → 1 mètre tout droit
+2. Décale latéralement :    + u × demi-largeur × right       → u=+0.03 → un chouia à droite
+3. Décale verticalement :   + v × demi-hauteur × up          → monter ou descendre
 
+Pour chaque pixel : on le recentre en [-1,+1] (①), on le cale sur la grille du FOV (②), on exprime ce décalage dans le repère de la caméra (③), on assemble et on normalise → rayon prêt (④).
 Resume :
 1. Les outils maths de base
 	- Vecteurs : points (x, y, z) ou directions, addition, soustraction (Arrivée - Départ), multiplication par un scalaire, norme (Pythagore) et normalisation (longueur 1, en évitant la division par zéro sur (0, 0, 0)).
