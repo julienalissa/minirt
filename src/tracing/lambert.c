@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 09:37:34 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/11 21:55:17 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:19:30 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,23 +62,30 @@ static float	first_point(t_ctx *ctx, t_vec *start, t_dir *direction)
 	return (coeff);
 }
 
+void	flip_if_need(t_vec *camera_pos, t_vec *point, t_vec *res)
+{
+	t_vec		vector;
+
+	vector = difference(camera_pos, point);
+	if (scalar_pr(&vector, res) < 0)
+		factor(res, -1.f);
+}
+
 int	normal_at_point(t_vec *camera_pos, t_point_seen *point_seen, t_vec *res)
 {
 	t_surface	*surf;
 	t_vec		*point;
 	t_vec		vector;
+	int			e;
 
 	surf = &point_seen->surface;
 	point = &point_seen->point;
 	if (surf->type == SP)
-		return (direction_a2b(&((t_sp *)surf->data)->center, point, res));
+		e = direction_a2b(&((t_sp *)surf->data)->center, point, res);
 	if (surf->type == PL)
 	{
-		vector = difference(camera_pos, point);
 		*res = ((t_pl *)surf->data)->normal;
-		if (scalar_pr(&vector, res) < 0)
-			factor(res, -1.f);
-		return (0);
+		e = 0;
 	}
 	if (surf->type == CY)
 	{
@@ -86,12 +93,10 @@ int	normal_at_point(t_vec *camera_pos, t_point_seen *point_seen, t_vec *res)
 		vector = ((t_cy *)(surf->data))->axis;
 		factor(&vector, scalar_pr(&vector, res));
 		*res = difference(res, &vector);
-		vector = difference(camera_pos, point);
-		if (scalar_pr(&vector, res) < 0)
-			factor(res, -1.f);		
-		return (create_dir(res, res));
+		e = create_dir(res, res);
 	}
-	return (1);
+	flip_if_need(camera_pos, point, res);
+	return (e);
 }
 
 int	lambert_component(t_ctx *ctx, t_point_seen *point, t_color *res)
