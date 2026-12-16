@@ -8,7 +8,7 @@ static t_vec	camera_right(t_vec forward)
 	world_up.x = 0;
 	world_up.y = 0;
 	world_up.z = 1;
-	right = vec_cross(forward, world_up);
+	right = vec_cross(world_up, forward);
 	right = vec_normalize(right);
 	return (right);
 }
@@ -21,7 +21,7 @@ t_camera	init_camera(t_scene *scene)
 	cam.origin = scene->camera_pos;
 	cam.forward = scene->camera_dir;
 	cam.right = camera_right(cam.forward);
-	cam.up = vec_cross(cam.right, cam.forward);
+	cam.up = vec_cross(cam.forward, cam.right);
 	fov_rad = scene->camera_fov * M_PI / 180.0;
 	cam.half_height = tan(fov_rad / 2);
 	cam.half_width = cam.half_height * ((double)WIN_WIDTH / (double)WIN_HEIGHT);
