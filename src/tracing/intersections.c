@@ -6,7 +6,7 @@
 /*   By: marhuber <marhuber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 15:35:22 by marhuber          #+#    #+#             */
-/*   Updated: 2026/12/01 06:53:56 by marhuber         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:22:28 by marhuber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,8 @@ int	intsect(t_vec *start, t_dir *direction, t_surface *surf, float *res)
 		n = intsect_pl(start, direction, surf->data, cand);
 	else if (surf->type == CY)
 		n = intsect_cy(start, direction, surf->data, cand);
+	else
+	 	return (-1);
 	if (n == 0 || n == 3)
 		return (n);
 	if ((cand[0] < 0.f) && (n == 1 || (n == 2 && cand[1] < 0.f)))
