@@ -40,6 +40,26 @@ static int	key_press(int key, t_global *global)
 	return (0);
 }
 
+static int	init_mlx(t_global *global)
+{
+	global->mlx = mlx_init();
+	if (!global->mlx)
+	{
+		printf("Error\nmlx error");
+		free_global(global);
+		return (1);
+	}
+	global->window = mlx_new_window(global->mlx, WIN_WIDTH,
+			WIN_HEIGHT, "miniRT");
+	if (!global->window)
+	{
+		printf("Error\nmlx error\n");
+		free_global(global);
+		return (1);
+	}
+	return (0);
+}
+
 int	main(int argc, char **argv)
 {
 	t_global	global;
@@ -52,20 +72,8 @@ int	main(int argc, char **argv)
 	ft_bzero(&global, sizeof(global));
 	if (parse_scene(argv[1], &global.scene) != 0)
 		return (1);
-	global.mlx = mlx_init();
-	if (!global.mlx)
-	{
-		printf("Error\nmlx error");
-		free_global(&global);
+	if (init_mlx(&global) != 0)
 		return (1);
-	}
-	global.window = mlx_new_window(global.mlx, WIN_WIDTH, WIN_HEIGHT, "miniRT");
-	if (!global.window)
-	{
-		printf("Error\nmlx error\n");
-		free_global(&global);
-		return (1);
-	}
 	if (render(&global))
 	{
 		printf("Error\nrender error\n");

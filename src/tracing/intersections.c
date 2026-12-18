@@ -127,7 +127,7 @@ int	intsect(t_vec *start, t_dir *direction, t_surface *surf, float *res)
 	else if (surf->type == CY)
 		n = intsect_cy(start, direction, surf->data, cand);
 	else
-	 	return (-1);
+		return (-1);
 	if (n == 0 || n == 3)
 		return (n);
 	if ((cand[0] < 0.f) && (n == 1 || (n == 2 && cand[1] < 0.f)))

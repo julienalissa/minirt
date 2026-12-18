@@ -54,6 +54,8 @@ typedef struct s_global
 
 int		parse_scene(char *filename, t_scene *scene);
 int		split_line_and_put_element(char *line, t_scene *scene);
+int		check_rt_file(char *filename);
+int		check_mandatory_elements(t_scene *scene);
 int		parse_error(char *msg);
 char	**split_ws(char *s);
 void	free_split(char **tab);
@@ -72,9 +74,9 @@ double	vec_length(t_vec v);
 t_vec	vec_normalize(t_vec v);
 
 t_camera	init_camera(t_scene *scene);
-t_ray		ray_camera(t_camera *cam, int x, int y);
-int			color_seen(t_scene *scene, t_vec *direction, t_color *result);
-int			render(t_global *global);
+t_ray	ray_camera(t_camera *cam, int x, int y);
+int	color_seen(t_scene *scene, t_vec *direction, t_color *result);
+int	render(t_global *global);
 
 void	add_sphere_back(t_scene *scene, t_sphere *sp);
 void	add_plane_back(t_scene *scene, t_plane *pl);

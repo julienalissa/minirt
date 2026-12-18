@@ -15,6 +15,7 @@ LIBS		= -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lbsd
 
 SRCS		= src/main.c \
 			  src/parsing/parse_scene.c \
+			  src/parsing/parse_scene_utils.c \
 			  src/parsing/parse_utils.c \
 			  src/parsing/parse_error.c \
 			  src/parsing/parse_elements.c \
