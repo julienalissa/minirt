@@ -2,14 +2,14 @@ _This project has been created as part of the 42 curriculum by jualissa, marhube
 
 # Description
 
-MiniRT is a simple 3D rendering engine that reads a scene from a .rt file and displays the image using MiniLibX.
+MiniRT is a simple 3D rendering engine, based on a simple ray tracing, that reads a scene from a .rt file and displays the image using MiniLibX.
 
 ## The supported objects are
 - Spheres
 - Planes
 - Cylinders
-- Cameras
-- Lights
+- Camera
+- Light
 
 ## Steps
 
@@ -42,7 +42,7 @@ The program goes through the following steps during execution:
 	- set up MiniLibX hooks to quit the program
 	- free the structures created during parsing and to display the image
 
-# Scene format
+## Scene format
 
 A scene file can contain the following elements:
 
