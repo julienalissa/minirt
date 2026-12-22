@@ -2,7 +2,12 @@
 
 static int	is_space(char c)
 {
-	return (c == ' ' || c == '\t' || c == '\n' || c == '\r');
+	int	ascii;
+
+	ascii = (unsigned char)c;
+	if ((ascii >= 9 && ascii <= 13) || ascii == 32)
+		return (1);
+	return (0);
 }
 
 static char	*malloc_word(char *s, int *pos)
