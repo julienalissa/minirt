@@ -1,6 +1,6 @@
 NAME		= miniRT
 
-CC			= cc
+CC			= gcc
 CFLAGS		= -Wall -Wextra -Werror -g
 
 LIBFT_DIR	= libft
