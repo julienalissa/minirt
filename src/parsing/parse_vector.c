@@ -17,7 +17,9 @@ static int	valid_vector_format(char *str)
 		}
 		index++;
 	}
-	return (nb_commas == 2);
+	if (nb_commas == 2)
+		return (1);
+	return (0);
 }
 
 int	parse_vector(char *str, double min, double max, t_vec *vec)
